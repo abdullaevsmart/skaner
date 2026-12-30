@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#0b0b12;color:#fff;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(90deg,#6d28d9,#db2777);font-weight:900;font-size:17px}
+.top small{display:block;font-size:12px;font-weight:700;opacity:.9}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px}
+.cam{position:relative;height:46vh;min-height:260px;background:#000;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover}
+.fr{position:absolute;left:8%;right:8%;top:30%;height:40%;border:4px solid #22c55e;border-radius:16px;box-shadow:0 0 0 2000px rgba(0,0,0,.35)}
+.ls{position:absolute;left:10%;right:10%;top:50%;height:3px;background:#ef4444;box-shadow:0 0 12px #ef4444;animation:l 1.6s ease-in-out infinite}
+@keyframes l{0%,100%{transform:translateY(-38px)}50%{transform:translateY(38px)}}
+.ctl{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}.ctl button{background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:9px 12px;font-size:16px;font-weight:800}
+.msg{position:absolute;left:0;right:0;top:40%;text-align:center;padding:0 18px;font-weight:800;font-size:16px}
+.res{margin:12px;border-radius:16px;padding:12px 14px;background:#1f1f2b;min-height:62px}
+.res b{font-size:19px;letter-spacing:.5px}.res div{font-size:14px;font-weight:700;opacity:.9;margin-top:3px}
+.res.ok{background:#15803d}.res.bad{background:#b91c1c}.res.wait{background:#a16207}
+.md{display:flex;gap:6px;margin:0 12px}.md button{flex:1;background:#26263a;color:#fff;border:0;border-radius:12px;padding:12px 0;font-weight:900;font-size:13px}
+.md button.on{background:#7c3aed}
+.man{display:flex;gap:6px;margin:10px 12px}.man input{flex:1;background:#17171f;border:1px solid #333;color:#fff;border-radius:12px;padding:12px;font-size:16px}.man button{background:#7c3aed;color:#fff;border:0;border-radius:12px;padding:0 16px;font-weight:900}
+.his{margin:6px 12px 30px;font-size:14px}.his div{display:flex;justify-content:space-between;gap:8px;padding:9px 2px;border-bottom:1px solid #24242f;font-weight:700}.his span:last-child{white-space:nowrap}
+.ph{margin:10px 12px 0}.phb{display:block;text-align:center;background:#16a34a;color:#fff;border-radius:14px;padding:15px;font-weight:900;font-size:17px}.phh{font-size:12.5px;font-weight:600;opacity:.75;margin-top:5px;line-height:1.35}
+.vcb{margin:10px 12px 0;background:#1e1b4b;border:1px solid #4c1d95;border-radius:14px;padding:10px 12px}.vch{font-weight:900;font-size:15px}.vcs{font-size:12.5px;font-weight:600;opacity:.75;margin-top:6px;line-height:1.35}
+#vt{flex:1;background:#17171f;border:1px solid #333;color:#fff;border-radius:12px;padding:10px;font-size:16px;font-family:inherit;resize:none}
+.hint{margin:10px 12px;padding:10px 12px;border-radius:12px;background:#1e293b;font-size:13px;line-height:1.4;font-weight:600}
+.hint b{color:#fde047}
+</style></head><body>
+<div class="top"><div>📷 <span id="brN"></span> skaner<small><span class="dot" id="dt"></span><span id="nmN"></span> · <span id="stN">kompyuterdagi oynaga ulangan</span></small></div><div id="cnt" style="font-size:14px">0 ta</div></div>
+<div class="cam"><video id="v" playsinline muted autoplay></video><div class="fr"></div><div class="ls"></div><div class="msg" id="msg">⏳ Kamera ochilmoqda…</div>
+<div class="ctl"><button id="tb" onclick="torch()" style="display:none">🔦</button><button onclick="restart()">🔄</button></div></div>
+<div class="res" id="res"><b>Shtrix-kodni ramkaga tuting</b><div>IMEI kodi o'qilishi bilan kompyuterga yuboriladi</div></div>
+<div class="md" id="md"><button data-m="auto">🤖 Avto</button><button data-m="sot">🛒 Sotuv</button><button data-m="kir">📦 Kirim</button><button data-m="qid">🔍 Qidirish</button><button data-m="san">📦 Sanoq</button></div>
+<div class="ph" id="phB"><label class="phb">📸 Rasmga olib o'qish<input id="phI" type="file" accept="image/*" capture="environment" style="display:none"></label><div class="phh">iPhone'da jonli kamera ochilmasa — shu tugma: kamera ochiladi, shtrix-kodni rasmga olasiz, IMEI o'zi o'qiladi</div></div>
+<div class="vcb"><div class="vch">🎤 Ovoz bilan (kompyuterga)</div><div class="man" style="margin:6px 0 0"><textarea id="vt" rows="2" placeholder="Bosing va klaviaturadagi 🎙 bilan gapiring"></textarea><button onclick="vcSend()">➤</button></div><div class="vcs" id="vs">Masalan: "Redmi Note 13, 1007, 180 dollar, Aziz" → ➤. Kompyuterda "✅ Tushundim" chiqadi, o'sha yerda tasdiqlaysiz</div></div>
+<div class="man"><input id="mi" inputmode="numeric" placeholder="yoki IMEI'ni qo'lda yozing"><button onclick="manual()">➤</button></div>
+<div class="hint" id="hint">💡 Har kuni oson ochish uchun: brauzer menyusi (⋮ yoki ⎙) → <b>"Bosh ekranga qo'shish"</b>. Keyin belgini bossangiz — kamera darhol ochiladi, qayta ulash shart emas.<br>🤖 <b>Avto</b> — kompyuterda qaysi bo'lim ochiq bo'lsa (Sotuv / Kirim / Qidiruv) o'shanga tushadi.</div>
+<div class="his" id="his"></div>
+<script>
+var TOK="", EXEC='', HOSTLINK="", LAST='', MODE='auto', recent={}, n=0, stream=null, track=null, reader=null, busy=false, torchOn=false;
+try{MODE=localStorage.getItem('sk_mode')||'auto';}catch(e){}
+function $(i){return document.getElementById(i)}
+var GAS=!!(window.google&&google.script&&google.script.run);
+if(!TOK){ try{ var Q=new URLSearchParams(location.search); TOK=Q.get('s')||''; EXEC=Q.get('u')||''; var qb=Q.get('b'), qn=Q.get('n'); if(qb){ $('brN').textContent=qb; document.title='📷 '+qb+' skaner'; } if(qn) $('nmN').textContent=qn; }catch(e){} }
+function API(f,a,ok,fail){
+  if(GAS){ var r=google.script.run.withSuccessHandler(ok).withFailureHandler(fail); if(f==='yubor') r.skanerYubor(a.s,a.c,a.m); else if(f==='matn') r.skanerMatn(a.s,a.t); else ok({ok:true}); return; }
+  if(!EXEC||!TOK){ fail({message:'Havola to‘liq emas — kompyuterdagi oynada 📷 → yangi QR orqali qayta ulang'}); return; }
+  var u=EXEC+'?api=sk&f='+f+'&s='+encodeURIComponent(a.s)+(a.c?'&kod='+encodeURIComponent(a.c):'')+(a.m?'&m='+a.m:'')+(a.t?'&mt='+encodeURIComponent(a.t):'');
+  fetch(u,{redirect:'follow'}).then(function(x){return x.json()}).then(function(j){ if(j&&j.err!==undefined) fail({message:j.err}); else ok(j?j.v:null); }).catch(function(){ fail({message:'Internet yo‘q yoki server javob bermadi'}); });
+}
+if(!GAS) API('ping',{s:TOK},function(r){ if(r&&r.nom) $('nmN').textContent=r.nom; if(r&&r.brand) $('brN').textContent=r.brand; },function(e){ $('stN').textContent='❌ '+((e&&e.message)||'ulanmadi'); $('dt').style.background='#ef4444'; });
+function setMode(m){MODE=m;try{localStorage.setItem('sk_mode',m)}catch(e){};[].forEach.call(document.querySelectorAll('#md button'),function(b){b.className=b.getAttribute('data-m')===m?'on':''});}
+[].forEach.call(document.querySelectorAll('#md button'),function(b){b.onclick=function(){setMode(b.getAttribute('data-m'))}});setMode(MODE);
+function luhn(s){var t=0;for(var i=0;i<s.length;i++){var d=+s[s.length-1-i];if(i%2){d*=2;if(d>9)d-=9}t+=d}return t%10===0}
+function kind(c){ if(/^\d{15}$/.test(c)) return luhn(c)?'imei':'bad15'; if(/^\d{13}$/.test(c)||/^\d{12}$/.test(c)||/^\d{8}$/.test(c)) return 'ean'; if(/^[0-9A-Za-z]{8,20}$/.test(c)) return 'sn'; return 'x'; }
+var ctx=null;function beep(ok){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=ok?1500:300;g.gain.value=.15;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(ok?.12:.35));}catch(e){} try{navigator.vibrate&&navigator.vibrate(ok?80:[60,60,60])}catch(e){}}
+function show(cls,b,t){var r=$('res');r.className='res '+cls;r.innerHTML='<b>'+b+'</b><div>'+t+'</div>';}
+function hisAdd(c,t,ok){var d=document.createElement('div');d.innerHTML='<span>…'+c.slice(-6)+' '+t+'</span><span>'+(ok?'✅':'⚠️')+'</span>';$('his').insertBefore(d,$('his').firstChild);}
+function send(c,force){
+  c=String(c||'').replace(/\s/g,''); if(!c) return;
+  var now=Date.now(); if(!force && recent[c]&&now-recent[c]<(c===LAST?30000:4000)) return; recent[c]=now;
+  var k=kind(c);
+  if(!force && k!=='imei'){ if(k==='ean'){show('wait','Bu IMEI emas — mahsulot kodi',c+' · qutidagi IMEI yozilgan shtrix-kodga tuting');beep(false);return;}
+    if(k==='bad15'){show('bad','IMEI xato o\'qildi',c+' · qayta tuting');beep(false);return;}
+    show('wait','IMEI emas: '+c,'SN bo\'lsa ham yuborish uchun <u onclick="send(\''+c+'\',1)">shu yerni bosing</u>');beep(false);return; }
+  LAST=c; beep(true); show('wait','⏳ '+c,'yuborilmoqda…');
+  API('yubor',{s:TOK,c:c,m:MODE},function(r){ n++; $('cnt').textContent=n+' ta';
+      if(r&&r.sanoq){ if(r.xato){show('bad','📦 '+r.xato,'kompyuterda 📦 Sanoq → ▶️ Boshlash');beep(false);return;}
+        if(r.natija==='topildi'){show('ok','📦 ✅ '+r.topildi+' / '+r.jami+' topildi',c.slice(-6)+' · '+r.model);hisAdd(c,'sanoq ✅',true);}
+        else if(r.natija==='takror'){show('wait','🔁 Allaqachon sanalgan','…'+c.slice(-6)+' '+(r.model||''));beep(false);}
+        else {show('bad','⚠️ Ortiqcha — omborda yo\'q',c+' · '+r.model);hisAdd(c,'ortiqcha',false);beep(false);}
+        return; }
+      if(r&&r.topildi){show('ok','✅ '+c, r.model+' · '+r.holat+' — oynaga yuborildi');hisAdd(c,r.model,true);}
+      else {show('ok','✅ '+c,'yuborildi · tizimda hali yo\'q (kirim uchun yangi telefon)');hisAdd(c,'yangi',true);} }, function(e){ recent[c]=0; show('bad','❌ Yuborilmadi',(e&&e.message)||e); beep(false); });
+}
+function manual(){var v=$('mi').value.trim();if(v){send(v,1);$('mi').value='';}}
+function vcSend(){ var t=$('vt').value.trim(); if(t.length<3){ $('vs').textContent='⚠️ Avval gapiring yoki yozing'; return; } $('vs').textContent='⏳ yuborilmoqda…';
+  API('matn',{s:TOK,t:t},function(){ $('vt').value=''; $('vs').innerHTML='<b style="color:#86efac">✅ Kompyuterga yuborildi</b> — u yerda "✅ Tushundim" oynasida tasdiqlang'; beep(true); hisAdd('🎤','“'+t.slice(0,28)+(t.length>28?'…':'')+'”',true); }, function(e){ $('vs').innerHTML='<b style="color:#fca5a5">❌ '+((e&&e.message)||e)+'</b>'; beep(false); }); }
+$('mi').addEventListener('keydown',function(e){if(e.key==='Enter')manual()});
+function torch(){ if(!track) return; torchOn=!torchOn; track.applyConstraints({advanced:[{torch:torchOn}]}).catch(function(){}); }
+function stop(){ try{stream&&stream.getTracks().forEach(function(t){t.stop()})}catch(e){} stream=null;track=null; }
+function camErr(e){ $('msg').innerHTML='📸 Jonli kamera bu brauzerda ochilmadi'+((e&&e.name)?' ('+e.name+')':'')+'<br><small>Pastdagi yashil <b>📸 Rasmga olib o\'qish</b> tugmasini bosing — kamera ochiladi, shtrix-kodni rasmga oling, IMEI o\'zi o\'qiladi.</small>'; var b=$('phB'); if(b){ b.querySelector('.phb').style.fontSize='19px'; b.querySelector('.phb').style.padding='18px'; } }
+/* 📸 rasm orqali o'qish (iPhone va kamera ruxsati yo'q brauzerlar uchun) */
+function zxLoad(cb){ if(window.ZXing) return cb(); var s=document.createElement('script'); s.src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"; s.onload=function(){cb()}; s.onerror=function(){ show('bad','❌ Kutubxona yuklanmadi','internetni tekshiring'); }; document.head.appendChild(s); }
+function decodeImg(img){
+  var H=new Map(), F=ZXing.BarcodeFormat; H.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[F.CODE_128,F.EAN_13,F.CODE_39,F.QR_CODE,F.DATA_MATRIX,F.ITF]); H.set(ZXing.DecodeHintType.TRY_HARDER,true);
+  var rd=new ZXing.MultiFormatReader(); rd.setHints(H); var found=[], t0=Date.now();
+  var H2=new Map(); H2.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[F.CODE_128]); H2.set(ZXing.DecodeHintType.TRY_HARDER,true); var r128=new ZXing.MultiFormatReader(); r128.setHints(H2);   // IMEI odatda Code-128 — avval faqat shuni qidiramiz (EAN bilan adashmasin)
+  var W=img.naturalWidth||img.width, Hh=img.naturalHeight||img.height;
+  function tryCv(cv){ var src=new ZXing.HTMLCanvasElementLuminanceSource(cv);
+    try{ var q=r128.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(src))); var t1=String(q.getText()).replace(/s/g,''); if(found.indexOf(t1)<0) found.push(t1); if(kind(t1)==='imei') return t1; }catch(x){}
+    try{ var r=rd.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)))); var t=String(r.getText()).replace(/\s/g,''); if(found.indexOf(t)<0) found.push(t); return t; }catch(x){ return null; } }
+  function rotCv(mx,deg){ var k=Math.min(1,mx/Math.max(W,Hh)), w=Math.round(W*k), h=Math.round(Hh*k), a=deg*Math.PI/180, c=Math.abs(Math.cos(a)), s=Math.abs(Math.sin(a));
+    var cv=document.createElement('canvas'); cv.width=Math.round(w*c+h*s); cv.height=Math.round(w*s+h*c); var cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height); cx.translate(cv.width/2,cv.height/2); cx.rotate(a); cx.drawImage(img,-w/2,-h/2,w,h); return cv; }
+  function bands(cv){ var out=[], n=6, bh=Math.round(cv.height/3); for(var b=0;b<n;b++){ var y=Math.round((cv.height-bh)*b/(n-1)), c2=document.createElement('canvas'); c2.width=cv.width; c2.height=bh; c2.getContext('2d').drawImage(cv,0,y,cv.width,bh,0,0,cv.width,bh); out.push(c2); } return out; }
+  function enough(){ return found.filter(function(c){return kind(c)==='imei'}).length>=2 || Date.now()-t0>14000; }
+  function crop(cv,x,y,w,h){ var c2=document.createElement('canvas'); c2.width=w; c2.height=h; c2.getContext('2d').drawImage(cv,x,y,w,h,0,0,w,h); return c2; }
+  // 1) butun rasm, kichraytirilgan, bir nechta burchakda
+  var degs=[0,-4,4,90,-8,8];
+  for(var di=0;di<degs.length;di++){ var cv=rotCv(1800,degs[di]); tryCv(cv); bands(cv).forEach(tryCv); if(enough()) return found; }
+  // 2) asl o'lchamda bo'laklab (telefon rasmlari katta — shtrix-kod ingichka bo'lib qolmasin)
+  var full=Math.max(W,Hh), degs2=[0,-4,4,-8,8,-2,2,90];
+  for(var dj=0;dj<degs2.length;dj++){ var cf=rotCv(Math.min(full,4200),degs2[dj]), cw=Math.min(cf.width,1700), ch=Math.min(cf.height,900);
+    for(var yy=0;yy<=Math.max(0,cf.height-ch);yy+=Math.max(1,Math.round(ch/2))){ for(var xx=0;xx<=Math.max(0,cf.width-cw);xx+=Math.max(1,Math.round(cw/2))){ tryCv(crop(cf,xx,yy,cw,ch)); if(enough()) return found; } } }
+  return found; }
+$('phI').addEventListener('change',function(){ var f=this.files&&this.files[0]; if(!f) return; show('wait','⏳ Rasm o\'qilmoqda…','bir necha soniya — kuting');
+  zxLoad(function(){ var u=URL.createObjectURL(f), img=new Image(); img.onload=function(){ setTimeout(function(){ var L=decodeImg(img); URL.revokeObjectURL(u); $('phI').value='';
+      var im=L.filter(function(c){return kind(c)==='imei'}); if(im.length){ im.forEach(function(c,ix){ setTimeout(function(){ send(c); }, ix*700); }); return; }
+      if(L.length){ show('wait','IMEI topilmadi', 'O\'qildi: '+L.join(', ')+' · IMEI yozilgan shtrix-kodni yaqinroqdan rasmga oling'); beep(false); return; }
+      show('bad','❌ Shtrix-kod o\'qilmadi','Yaqinroq, tekis va yorug\' joyda qayta rasmga oling (shtrix-kod rasmning yarmini egallasin)'); beep(false); },60); };
+    img.onerror=function(){ show('bad','❌ Rasm ochilmadi',''); }; img.src=u; }); });
+function afterStart(){ $('msg').textContent=''; try{ track=stream.getVideoTracks()[0]; var cp=track.getCapabilities&&track.getCapabilities(); if(cp&&cp.torch) $('tb').style.display=''; }catch(e){} }
+function start(){
+  stop(); $('msg').textContent='⏳ Kamera ochilmoqda…';
+  var cons={video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false};
+  if('BarcodeDetector' in window){
+    BarcodeDetector.getSupportedFormats().then(function(sf){
+      var want=['code_128','ean_13','code_39','qr_code','data_matrix','itf'].filter(function(f){return sf.indexOf(f)>=0});
+      if(!want.length) throw new Error('no formats');
+      var det=new BarcodeDetector({formats:want});
+      return navigator.mediaDevices.getUserMedia(cons).then(function(s){ stream=s; var v=$('v'); v.srcObject=s; return v.play().then(function(){ afterStart();
+        (function loop(){ if(!stream) return; det.detect(v).then(function(bs){ var best=null; (bs||[]).forEach(function(b){ var c=String(b.rawValue||'').replace(/\s/g,''); if(!best||kind(c)==='imei') best=c; }); if(best) send(best); }).catch(function(){}).then(function(){ setTimeout(loop,120); }); })();
+      }); });
+    }).catch(function(){ zx(cons); });
+  } else zx(cons);
+}
+function zx(cons){
+  function go(){ try{
+    var H=new Map(), F=ZXing.BarcodeFormat; H.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[F.CODE_128,F.EAN_13,F.CODE_39,F.QR_CODE,F.DATA_MATRIX,F.ITF]); H.set(ZXing.DecodeHintType.TRY_HARDER,true);
+    reader=new ZXing.MultiFormatReader(); reader.setHints(H);
+    var cv=document.createElement('canvas'), cx=cv.getContext('2d',{willReadFrequently:true});
+    navigator.mediaDevices.getUserMedia(cons).then(function(s){ stream=s; var v=$('v'); v.srcObject=s; return v.play().then(function(){ afterStart();
+      (function loop(){ if(!stream) return;
+        try{ var w=v.videoWidth,h=v.videoHeight; if(w&&h){ var k=Math.min(1,1280/w); cv.width=Math.round(w*k); cv.height=Math.round(h*k); cx.drawImage(v,0,0,cv.width,cv.height);
+          var r=reader.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)))); if(r) send(String(r.getText())); } }catch(e){}
+        setTimeout(loop,160); })();
+    }); }).catch(camErr);
+  }catch(e){ camErr(e); } }
+  if(window.ZXing) return go();
+  var s=document.createElement('script'); s.src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"; s.onload=go; s.onerror=function(){ camErr({name:'kutubxona yuklanmadi (internet)'}) }; document.head.appendChild(s);
+}
+function restart(){ start(); }
+var _ce=camErr; camErr=function(e){ _ce(e); var ua=navigator.userAgent||'', x='';
+  if(HOSTLINK) $('msg').innerHTML='📸 Bu sahifada jonli kamera ochilmadi'+((e&&e.name)?' <small>('+e.name+')</small>':'');
+  var inapp=ua.indexOf('Telegram')>=0||ua.indexOf('Instagram')>=0||ua.indexOf('FBAN')>=0||ua.indexOf('FBAV')>=0;
+  if(HOSTLINK) x+='<a href="'+HOSTLINK+'" target="_blank" style="display:block;margin:12px auto 0;max-width:300px;background:#22c55e;color:#062;border-radius:14px;padding:14px;font-size:18px;font-weight:900;text-decoration:none">⚡ Tezkor skanerni ochish<br><small style="font-weight:700">jonli kamera — darhol o‘qiydi</small></a>';
+  if(inapp) x+='<div style="margin-top:10px;color:#fde047">⚠️ Bu Telegram/Instagram ichidagi brauzer — kamera ishlamaydi. Yuqoridagi ⋯ → «Safari / Chrome orqali ochish»</div>';
+  else if(e&&e.name==='NotAllowedError'&&!GAS) x+='<div style="margin-top:10px;color:#fde047">Kameraga ruxsat bering: manzil qatoridagi aA yoki 🔒 → Kamera → «Ruxsat», keyin 🔄</div>';
+  x+='<button onclick="start()" style="margin-top:10px;background:#7c3aed;color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:900;font-size:15px">🔄 Qayta urinish</button>';
+  $('msg').innerHTML+=x; };
+document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else start(); });
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) camErr({name:'brauzer kamerani qo\'llamaydi'}); else start();
+</script></body></html>
