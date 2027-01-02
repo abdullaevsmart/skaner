@@ -22,17 +22,79 @@ video{width:100%;height:100%;object-fit:cover}
 #vt{flex:1;background:#17171f;border:1px solid #333;color:#fff;border-radius:12px;padding:10px;font-size:16px;font-family:inherit;resize:none}
 .hint{margin:10px 12px;padding:10px 12px;border-radius:12px;background:#1e293b;font-size:13px;line-height:1.4;font-weight:600}
 .hint b{color:#fde047}
+.tbar{display:none;gap:6px;margin:10px 12px 0}.tbar button{flex:1;background:#26263a;color:#fff;border:0;border-radius:12px;padding:13px 0;font-weight:900;font-size:15px;font-family:inherit}.tbar button.on{background:#16a34a}
+.pan{display:none;margin:10px 12px 40px}body.t-as .pan.as,body.t-sot .pan.sot,body.t-qz .pan.qz,body.t-kir .pan.kir{display:block}
+body.t-as .skonly,body.t-sot .skonly,body.t-qz .skonly,body.t-kir .skonly,body.t-qz .cam,body.t-qz #res,body.t-qz #phB{display:none}
+.tbar button.hid{display:none}.kr{display:flex;align-items:center;gap:8px;background:#1f1f2b;border-radius:12px;padding:9px 12px;margin-top:6px;font-weight:800;font-size:14.5px}.kr small{opacity:.75;font-weight:700}.kr b{margin-left:auto}.kr button{background:#3f1d1d;color:#fca5a5;border:0;border-radius:8px;padding:6px 10px;font-weight:900}
+.chp{display:flex;gap:6px;margin-top:6px}.chp button{flex:1;background:#26263a;color:#fff;border:0;border-radius:12px;padding:12px 4px;font-weight:900;font-size:14.5px;font-family:inherit}.chp button.on{background:#7c3aed}
+.fm label{display:block;font-size:13px;font-weight:800;opacity:.8;margin:10px 0 4px}
+.fm input{width:100%;background:#17171f;border:1px solid #333;color:#fff;border-radius:12px;padding:12px;font-size:17px;font-family:inherit;min-width:0}
+.r2{display:flex;gap:8px;align-items:flex-end}.r2>div,.r2>input{flex:1;min-width:0}
+.sbtn{flex:none;background:#7c3aed;color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:900;font-size:17px}
+.it{background:#1f1f2b;border-radius:14px;padding:12px 14px;margin-top:8px;font-weight:800;font-size:16px}.it small{display:block;opacity:.75;font-weight:700;font-size:13px;margin-top:3px}
+.it.sel{border:2px solid #22c55e}.it.ok{background:#15803d}.it.bad{background:#b91c1c}.it.wait{background:#a16207}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.qb button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:10px 11px;font-weight:800;font-size:13.5px;font-family:inherit}
+.gbtn{display:block;width:100%;margin-top:14px;background:#16a34a;color:#fff;border:0;border-radius:14px;padding:16px;font-size:19px;font-weight:900;font-family:inherit;text-align:center;text-decoration:none}
+.gbtn.gr{background:#26263a;font-size:15px;padding:12px}.gbtn.pu{background:#7c3aed}.gbtn[disabled]{opacity:.5}
+.sm{font-size:15px;font-weight:900;margin-top:10px;padding:10px 12px;border-radius:12px;background:#1f1f2b}
 </style></head><body>
 <div class="top"><div>📷 <span id="brN"></span> skaner<small><span class="dot" id="dt"></span><span id="nmN"></span> · <span id="stN">kompyuterdagi oynaga ulangan</span></small></div><div id="cnt" style="font-size:14px">0 ta</div></div>
+<div class="tbar" id="tbar"><button data-t="as" class="hid">🎧 Sotuv</button><button data-t="sk" class="on">📷 Skaner</button><button data-t="sot">💰 Sotuv</button><button data-t="kir">📦 Kirim</button><button data-t="qz">🤝 Qarz</button></div>
 <div class="cam"><video id="v" playsinline muted autoplay></video><div class="fr"></div><div class="ls"></div><div class="msg" id="msg">⏳ Kamera ochilmoqda…</div>
 <div class="ctl"><button id="tb" onclick="torch()" style="display:none">🔦</button><button onclick="restart()">🔄</button></div></div>
 <div class="res" id="res"><b>Shtrix-kodni ramkaga tuting</b><div>IMEI kodi o'qilishi bilan kompyuterga yuboriladi</div></div>
-<div class="md" id="md"><button data-m="auto">🤖 Avto</button><button data-m="sot">🛒 Sotuv</button><button data-m="kir">📦 Kirim</button><button data-m="qid">🔍 Qidirish</button><button data-m="san">📦 Sanoq</button></div>
+<div class="md skonly" id="md"><button data-m="auto">🤖 Avto</button><button data-m="sot">🛒 Sotuv</button><button data-m="kir">📦 Kirim</button><button data-m="qid">🔍 Qidirish</button><button data-m="san">📦 Sanoq</button></div>
 <div class="ph" id="phB"><label class="phb">📸 Rasmga olib o'qish<input id="phI" type="file" accept="image/*" capture="environment" style="display:none"></label><div class="phh">iPhone'da jonli kamera ochilmasa — shu tugma: kamera ochiladi, shtrix-kodni rasmga olasiz, IMEI o'zi o'qiladi</div></div>
-<div class="vcb"><div class="vch">🎤 Ovoz bilan (kompyuterga)</div><div class="man" style="margin:6px 0 0"><textarea id="vt" rows="2" placeholder="Bosing va klaviaturadagi 🎙 bilan gapiring"></textarea><button onclick="vcSend()">➤</button></div><div class="vcs" id="vs">Masalan: "Redmi Note 13, 1007, 180 dollar, Aziz" → ➤. Kompyuterda "✅ Tushundim" chiqadi, o'sha yerda tasdiqlaysiz</div></div>
-<div class="man"><input id="mi" inputmode="numeric" placeholder="yoki IMEI'ni qo'lda yozing"><button onclick="manual()">➤</button></div>
-<div class="hint" id="hint">💡 Har kuni oson ochish uchun: brauzer menyusi (⋮ yoki ⎙) → <b>"Bosh ekranga qo'shish"</b>. Keyin belgini bossangiz — kamera darhol ochiladi, qayta ulash shart emas.<br>🤖 <b>Avto</b> — kompyuterda qaysi bo'lim ochiq bo'lsa (Sotuv / Kirim / Qidiruv) o'shanga tushadi.</div>
-<div class="his" id="his"></div>
+<div class="vcb skonly"><div class="vch">🎤 Ovoz bilan (kompyuterga)</div><div class="man" style="margin:6px 0 0"><textarea id="vt" rows="2" placeholder="Bosing va klaviaturadagi 🎙 bilan gapiring"></textarea><button onclick="vcSend()">➤</button></div><div class="vcs" id="vs">Masalan: "Redmi Note 13, 1007, 180 dollar, Aziz" → ➤. Kompyuterda "✅ Tushundim" chiqadi, o'sha yerda tasdiqlaysiz</div></div>
+<div class="man skonly"><input id="mi" inputmode="numeric" placeholder="yoki IMEI'ni qo'lda yozing"><button onclick="manual()">➤</button></div>
+<div class="hint skonly" id="hint">💡 Har kuni oson ochish uchun: brauzer menyusi (⋮ yoki ⎙) → <b>"Bosh ekranga qo'shish"</b>. Keyin belgini bossangiz — kamera darhol ochiladi, qayta ulash shart emas.<br>🤖 <b>Avto</b> — kompyuterda qaysi bo'lim ochiq bo'lsa (Sotuv / Kirim / Qidiruv) o'shanga tushadi.</div>
+<div class="pan as fm" id="pAs"><div style="font-size:20px;font-weight:900;margin-bottom:6px">🎧 Aksessuar sotuvi <small style="opacity:.7;font-size:14px">so‘mda</small></div>
+<div class="r2"><input id="aQ" placeholder="steklo, chexol… yoki shtrix-kod" onkeydown="if(event.key==='Enter')aQid()"><button class="sbtn" onclick="aQid()">🔍</button></div><div id="aL"></div>
+<div id="aS"></div><div id="aJ" style="font-size:24px;font-weight:900;margin:10px 0">Jami: 0 so‘m</div>
+<div class="r2"><div><label>💴 Naqd so‘m</label><input id="aZ" inputmode="numeric" oninput="aCalc()"></div><div><label>💳 Karta</label><input id="aK" inputmode="numeric" oninput="aCalc()"></div></div>
+<div class="qb"><button onclick="aTez('z')">Hammasi naqd</button><button onclick="aTez('k')">Hammasi karta</button></div>
+<div class="sm" id="aQz" style="min-height:0"></div><div id="aMd" style="display:none"><div class="r2"><div><label>👤 Mijoz</label><input id="aM"></div><div><label>📞 Telefoni</label><input id="aT" inputmode="tel"></div></div><label>📅 Muddat</label><input id="aD" type="date"></div>
+<button class="gbtn" id="aB" onclick="aSot()">✅ Sotish</button><div id="aR"></div></div>
+<div class="pan sot fm" id="pSot">
+<div class="r2"><input id="sq" placeholder="yoki IMEI oxiri / model yozing"><button class="sbtn" onclick="sQid()">🔍</button></div>
+<div id="sL"></div>
+<div id="sF" style="display:none"><div class="it sel" id="sSel"></div>
+<label>💲 Sotuv narxi $</label><input id="sN" inputmode="decimal" oninput="sCalc()">
+<div class="r2"><div><label>👤 Mijoz ismi</label><input id="sM"></div><div><label>📞 Telefoni</label><input id="sT" inputmode="tel"></div></div>
+<div id="sAk" style="display:none;margin:10px 0;border:2px solid #fb923c;border-radius:14px;padding:10px;background:rgba(234,88,12,.08)"><b>🎁 Bonus</b> <small style="opacity:.75">— bepul, narx ko‘rinmaydi</small><div class="qb" id="sAkB"></div>
+<div style="margin-top:8px"><b>🎧 Aksessuar (so‘m)</b></div><div class="r2" style="margin-top:6px"><input id="sAkQ" placeholder="steklo, chexol…"><button class="sbtn" onclick="sAkQid()">🔍</button></div><div id="sAkL"></div><div id="sAkS"></div></div>
+<label>To'lov</label><div class="qb"><button onclick="sTez('usd')">💵 Hammasi $</button><button onclick="sTez('uzs')">So'mda</button><button onclick="sTez('karta')">💳 Kartada</button><button onclick="sTez('qarz')">🤝 Qarzga</button></div>
+<div class="r2"><div><label>USD naqd $</label><input id="sU" inputmode="decimal" oninput="sCalc()"></div><div><label>So'm naqd</label><input id="sZ" inputmode="numeric" oninput="sCalc()"></div><div><label>Karta so'm</label><input id="sK" inputmode="numeric" oninput="sCalc()"></div></div>
+<div class="sm" id="sQ"></div>
+<div id="sMd" style="display:none"><label>📅 Qarz qaytarish muddati</label><input id="sD" type="date"></div>
+<div id="sRx"></div>
+<button class="gbtn" id="sB" onclick="sSot()">✅ SOTISH</button><button class="gbtn gr" onclick="sBek()">✖ Bekor qilish</button></div>
+<div id="sR"></div><div id="sPQ"></div></div>
+<div class="pan kir fm" id="pKir">
+<label>🚚 Pastavshik</label><input id="kPs" list="kPsL" placeholder="nomi (ro'yxatdan tanlang yoki yangi yozing)" autocomplete="off"><datalist id="kPsL"></datalist>
+<label>📞 Pastavshik telefoni</label><input id="kPt" inputmode="tel" placeholder="ixtiyoriy">
+<div class="sm" style="background:#312e81">📱 Telefon turi — har skanerlangan IMEI shu bilan qo'shiladi</div>
+<label>Model</label><input id="kMd" list="kMdL" placeholder="masalan: iPhone 15 Pro" autocomplete="off"><datalist id="kMdL"></datalist>
+<div class="r2"><div><label>Xotira</label><input id="kXt" placeholder="256GB"></div><div><label>Rang</label><input id="kRg" placeholder="Black"></div></div>
+<div class="r2"><div><label>💲 Tannarx $</label><input id="kTn" inputmode="decimal"></div><div><label>🏷 Sotish $</label><input id="kSn" inputmode="decimal" placeholder="ixtiyoriy"></div></div>
+<div class="r2" style="margin-top:10px"><input id="kIm" inputmode="numeric" placeholder="yoki IMEI ni qo'lda yozing"><button class="sbtn" onclick="kQol()">➕</button></div>
+<div id="kLs"></div>
+<div id="kPy" style="display:none"><div class="sm" id="kTot"></div>
+<label>Pastavshikka to'lov</label><div class="chp" id="kCh"><button data-p="qarz" class="on">🤝 Qarzga</button><button data-p="naqd">💵 To'liq</button><button data-p="qisman">Qisman</button></div>
+<div id="kPb" style="display:none"><div class="r2"><div><label>USD $</label><input id="kPu" inputmode="decimal"></div><div><label>So'm</label><input id="kPz" inputmode="numeric"></div><div><label>Karta so'm</label><input id="kPk" inputmode="numeric"></div></div></div>
+<div id="kMb"><label>📅 Qarzni to'lash muddati</label><input id="kMu" type="date"></div>
+<div class="sm" id="kNt" style="display:none"></div>
+<button class="gbtn" id="kB" onclick="kSave()">📦 KIRIM QILISH</button></div>
+<div id="kRs"></div></div>
+<div class="pan qz fm" id="pQz">
+<div class="r2"><input id="qq" placeholder="Mijoz ismi yoki telefoni"><button class="sbtn" onclick="qQid()">🔍</button></div>
+<div id="qL"></div>
+<div id="qF" style="display:none"><div class="it sel" id="qSel"></div>
+<div class="qb" style="margin-top:8px"><button onclick="qTez()">💵 Hammasini $ da</button></div>
+<div class="r2"><div><label>USD naqd $</label><input id="qU" inputmode="decimal"></div><div><label>So'm naqd</label><input id="qZ" inputmode="numeric"></div><div><label>Karta so'm</label><input id="qK" inputmode="numeric"></div></div>
+<button class="gbtn" id="qB" onclick="qTol()">✅ TO'LOVNI QABUL QILISH</button><button class="gbtn gr" onclick="qBek()">✖ Bekor qilish</button></div>
+<div id="qR"></div></div>
+<div class="his skonly" id="his"></div>
 <script>
 var TOK="", EXEC='', HOSTLINK="", LAST='', MODE='auto', recent={}, n=0, stream=null, track=null, reader=null, busy=false, torchOn=false;
 try{MODE=localStorage.getItem('sk_mode')||'auto';}catch(e){}
@@ -40,12 +102,154 @@ function $(i){return document.getElementById(i)}
 var GAS=!!(window.google&&google.script&&google.script.run);
 if(!TOK){ try{ var Q=new URLSearchParams(location.search); TOK=Q.get('s')||''; EXEC=Q.get('u')||''; var qb=Q.get('b'), qn=Q.get('n'); if(qb){ $('brN').textContent=qb; document.title='📷 '+qb+' skaner'; } if(qn) $('nmN').textContent=qn; }catch(e){} }
 function API(f,a,ok,fail){
-  if(GAS){ var r=google.script.run.withSuccessHandler(ok).withFailureHandler(fail); if(f==='yubor') r.skanerYubor(a.s,a.c,a.m); else if(f==='matn') r.skanerMatn(a.s,a.t); else ok({ok:true}); return; }
+  if(GAS){ var r=google.script.run.withSuccessHandler(ok).withFailureHandler(fail); if(f==='yubor') r.skanerYubor(a.s,a.c,a.m); else if(f==='matn') r.skanerMatn(a.s,a.t);
+    else if(f==='info'||f==='ping') r.mInfo(a.s); else if(f==='tel') r.mTel(a.s,a.q); else if(f==='qarz') r.mQarz(a.s,a.q); else if(f==='rx') r.mRx(a.s,a.id); else if(f==='chek') r.mChek(a.s,a.ids);
+    else if(f==='aq') r.mAksQ(a.s,a.q); else if(f==='asot') r.mAksSotuv(a.s,a.d); else if(f==='amos') r.mAksMos(a.s,a.q); else if(f==='kinfo') r.mKirimInfo(a.s); else if(f==='kirim') r.mKirim(a.s,a.d); else if(f==='pq') r.mPq(a.s,a.id); else if(f==='sotuv') r.mSotuv(a.s,a.d); else if(f==='sora') r.mSora(a.s,a.d); else if(f==='qtol') r.mQtol(a.s,a.d); else ok(null); return; }
   if(!EXEC||!TOK){ fail({message:'Havola to‘liq emas — kompyuterdagi oynada 📷 → yangi QR orqali qayta ulang'}); return; }
-  var u=EXEC+'?api=sk&f='+f+'&s='+encodeURIComponent(a.s)+(a.c?'&kod='+encodeURIComponent(a.c):'')+(a.m?'&m='+a.m:'')+(a.t?'&mt='+encodeURIComponent(a.t):'');
+  if(f==='kirim'){ fetch(EXEC,{method:'POST',body:JSON.stringify({api:'sk',f:f,s:a.s,d:a.d}),redirect:'follow'}).then(function(x){return x.json()}).then(function(j){ if(j&&j.err!==undefined) fail({message:j.err}); else ok(j?j.v:null); }).catch(function(){ fail({message:'Internet yo‘q yoki server javob bermadi — kirim saqlandimi, oynada tekshiring'}); }); return; }
+  var u=EXEC+'?api=sk&f='+f+'&s='+encodeURIComponent(a.s)+(a.c?'&kod='+encodeURIComponent(a.c):'')+(a.m?'&m='+a.m:'')+(a.t?'&mt='+encodeURIComponent(a.t):'')+(a.q?'&q='+encodeURIComponent(a.q):'')+(a.id?'&id='+encodeURIComponent(a.id):'')+(a.ids?'&ids='+encodeURIComponent(a.ids.join(',')):'')+(a.d?'&d='+encodeURIComponent(JSON.stringify(a.d)):'');
   fetch(u,{redirect:'follow'}).then(function(x){return x.json()}).then(function(j){ if(j&&j.err!==undefined) fail({message:j.err}); else ok(j?j.v:null); }).catch(function(){ fail({message:'Internet yo‘q yoki server javob bermadi'}); });
 }
-if(!GAS) API('ping',{s:TOK},function(r){ if(r&&r.nom) $('nmN').textContent=r.nom; if(r&&r.brand) $('brN').textContent=r.brand; },function(e){ $('stN').textContent='❌ '+((e&&e.message)||'ulanmadi'); $('dt').style.background='#ef4444'; });
+var INFO={}, TAB='sk', SL=[], SEL=null, QL=[], QSEL=null, RXID='', RXT=null, LIDS=null;
+API('info',{s:TOK},function(r){ INFO=r||{}; if(INFO.nom) $('nmN').textContent=INFO.nom; if(INFO.brand) $('brN').textContent=INFO.brand;
+  if(INFO.tel===false){ if(!INFO.sotuv){ $('stN').textContent='🎧 sotuv ruxsati yo‘q'; return; } $('tbar').style.display='flex'; [].forEach.call(document.querySelectorAll('#tbar button'),function(b){ b.className=b.getAttribute('data-t')==='as'?'on':'hid'; }); tabSet('as'); return; }
+  if(INFO.sotuv||INFO.kirim){ $('tbar').style.display='flex'; [].forEach.call(document.querySelectorAll('#tbar button'),function(b){ var t=b.getAttribute('data-t'); if((t==='sot'||t==='qz')&&!INFO.sotuv) b.className='hid'; if(t==='kir'&&!INFO.kirim) b.className='hid'; });
+    var t='sk'; try{t=localStorage.getItem('sk_tab')||'sk'}catch(e){} if((t==='sot'||t==='qz')&&!INFO.sotuv) t='sk'; if(t==='kir'&&!INFO.kirim) t='sk'; if(t!=='sk') tabSet(t); } },function(e){ $('stN').textContent='❌ '+((e&&e.message)||'ulanmadi'); $('dt').style.background='#ef4444'; });
+function tabSet(t){ TAB=t; document.body.className='t-'+t; [].forEach.call(document.querySelectorAll('#tbar button'),function(b){ if(b.className!=='hid') b.className=b.getAttribute('data-t')===t?'on':''});
+  if(t==='as'){ $('stN').textContent='🎧 aksessuar sotuvi · shtrix-kodni ramkaga tuting'; try{localStorage.setItem('sk_tab',t)}catch(e){} if(!stream) start(); show('','Aksessuar shtrix-kodini ramkaga tuting','yoki nomini yozib qidiring'); return; }
+  if(t==='kir'){ $('stN').textContent='📦 kirim (partiya)'; } else $('stN').textContent=t==='sot'?(INFO.pul==='tekshir'?'💰 sotuv · 🕓 pul kassada tasdiqlanadi':'💰 sotuv · ⚡ pul to‘g‘ri kassaga'):t==='qz'?'🤝 qarz to‘lovi':'kompyuterdagi oynaga ulangan'; try{localStorage.setItem('sk_tab',t)}catch(e){}
+  if(t==='qz'){ stop(); if(!QL.length) qQid(); } else if(!stream) start();
+  if(t==='sot') show('','IMEI shtrix-kodini ramkaga tuting','telefon topilishi bilan sotuv oynasi ochiladi');
+  if(t==='kir'){ show('','Avval model va tannarxni yozing','keyin qutilarni ketma-ket skanerlang — har biri ro‘yxatga qo‘shiladi'); if(!KI) kInfo(); } }
+[].forEach.call(document.querySelectorAll('#tbar button'),function(b){b.onclick=function(){tabSet(b.getAttribute('data-t'))}});
+function nm(v){ v=String(v==null?'':v).split(' ').join('').split(',').join('.'); var x=parseFloat(v); return isNaN(x)?0:x; }
+function r2(x){ return Math.round(x*100)/100; }
+function f0(x){ var s=String(Math.round(x)),o='';while(s.length>3){o=' '+s.slice(-3)+o;s=s.slice(0,-3);}return s+o; }
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function errT(e){ return (e&&e.message)||String(e||''); }
+/* 💰 sotuv */
+var SQ='', SOLDC='', SOLDT=0;
+function sFind(q){ SQ=q; API('tel',{s:TOK,q:q},function(L){ SL=L||[]; $('sR').innerHTML=''; if(SL.length===1){ show('ok','✅ Topildi',esc(SL[0].model)); sPick(0); } else { show('ok','🔍 '+SL.length+' ta topildi','keraklisini tanlang'); sList(); } },
+  function(e){ show('bad','❌ '+esc(errT(e)),'boshqa IMEI yoki model yozib ko‘ring'); beep(false); }); }
+function sQid(){ var q=$('sq').value.trim(); if(q) sFind(q); }
+function sList(){ $('sF').style.display='none'; $('sL').innerHTML=SL.map(function(p,i){ return '<div class="it" onclick="sPick('+i+')">📱 '+esc(p.model+' '+p.xotira)+'<small>'+esc(p.rang)+' · …'+esc(p.imei4)+' · '+(p.narx?f0(p.narx)+' $':'narx qo‘yilmagan')+(p.kun!==''?' · omborda '+p.kun+' kun':'')+'</small></div>'; }).join(''); }
+function sPick(i){ SEL=SL[i]; RXID=''; $('sL').innerHTML=''; $('sRx').innerHTML=''; $('sSel').innerHTML='✅ '+esc(SEL.model+' '+SEL.xotira)+'<small>'+esc(SEL.rang)+' · IMEI …'+esc(SEL.imei4)+(SEL.narx?' · tavsiya '+f0(SEL.narx)+' $':'')+'</small>';
+  $('sN').value=SEL.narx||''; ['sU','sZ','sK','sM','sT'].forEach(function(k){$(k).value=''}); $('sD').value=''; $('sF').style.display='block'; $('sB').disabled=false; sAkInit(); sCalc(); setTimeout(function(){ $('sF').scrollIntoView({behavior:'smooth'}); },80); }
+var ASL=[], AL=[];
+function aSom(){ var t=0; ASL.forEach(function(x){ t+=x.narx*x.soni; }); return t; }
+function aQid(q){ q=q===undefined?$('aQ').value.trim():q; API('aq',{s:TOK,q:q},function(L){ AL=L||[]; $('aL').innerHTML=AL.slice(0,10).map(function(a,i){ return '<div class="it" data-i="'+i+'" onclick="aAdd(this)">🎧 '+esc(a.nom)+'<small>'+f0(a.narx)+' so‘m · qoldi '+a.soni+'</small></div>'; }).join('')||'<div class="it">Topilmadi</div>'; },function(e){ $('aL').innerHTML='<div class="it bad">'+esc(errT(e))+'</div>'; }); }
+function aKod(c){ API('aq',{s:TOK,q:c},function(L){ L=L||[]; var a=L.filter(function(x){ return String(x.kod||'')===c; })[0]||(L.length===1?L[0]:null); if(!a){ show('bad','❌ '+c,'aksessuar topilmadi'); return; } aPush(a); show('ok','✅ '+a.nom,f0(a.narx)+' so‘m'); },function(e){ show('bad','❌',errT(e)); }); }
+function aPush(a){ if(a.soni<=0){ show('bad','❌ '+a.nom,'omborda qolmagan'); return; } var ex=null; ASL.forEach(function(x){ if(x.id===a.id) ex=x; }); if(ex){ if(ex.soni<a.soni) ex.soni++; } else ASL.push({id:a.id,nom:a.nom,soni:1,narx:a.narx,max:a.soni}); $('aR').innerHTML=''; aDraw(); }
+function aAdd(el){ aPush(AL[+el.getAttribute('data-i')]); $('aL').innerHTML=''; $('aQ').value=''; }
+function aDel(i){ ASL.splice(i,1); aDraw(); }
+function aSon(i,d){ var x=ASL[i]; x.soni=Math.max(1,Math.min(x.max||99,x.soni+d)); aDraw(); }
+function aDraw(){ $('aS').innerHTML=ASL.map(function(x,i){ return '<div class="kr">🎧 '+esc(x.nom)+'<span style="margin-left:auto;display:flex;gap:6px;align-items:center"><button onclick="aSon('+i+',-1)">−</button><b>'+x.soni+'</b><button onclick="aSon('+i+',1)">+</button><b style="min-width:90px;text-align:right">'+f0(x.narx*x.soni)+'</b><button onclick="aDel('+i+')">✖</button></span></div>'; }).join(''); aCalc(); }
+function aCalc(){ var J=aSom(), p=nm($('aZ').value)+nm($('aK').value), q=J-p; $('aJ').textContent='Jami: '+f0(J)+' so‘m';
+  $('aQz').innerHTML=q>999?'<b style="color:#fca5a5">🕒 Qarz: '+f0(q)+' so‘m</b> — mijoz, telefon va muddat':(p>J+999?'<b style="color:#fcd34d">Ortiqcha: '+f0(p-J)+'</b>':''); $('aMd').style.display=q>999?'block':'none'; }
+function aTez(t){ var J=aSom(); $('aZ').value=t==='z'?J:''; $('aK').value=t==='k'?J:''; aCalc(); }
+function aSot(){ if(!ASL.length){ $('aR').innerHTML='<div class="it bad">Aksessuar tanlanmagan</div>'; return; } $('aB').disabled=true;
+  API('asot',{s:TOK,d:{aks:ASL.map(function(x){return {id:x.id,soni:x.soni,narx:x.narx}}),uzs:nm($('aZ').value),karta:nm($('aK').value),mijoz:$('aM').value,tel:$('aT').value,muddat:$('aD').value}},function(r){ $('aB').disabled=false; ASL=[]; aDraw(); $('aZ').value='';$('aK').value='';$('aM').value='';$('aT').value='';$('aD').value=''; aCalc(); $('aR').innerHTML='<div class="it" style="border-color:#22c55e;white-space:pre-line">✅ Sotildi '+esc(r&&r.ref||'')+' · '+esc(r&&r.msg||'')+'</div>'; beep(true); },function(e){ $('aB').disabled=false; $('aR').innerHTML='<div class="it bad">'+esc(errT(e))+'</div>'; }); }
+var SAK=[];
+function sAkSom(){ var t=0; SAK.forEach(function(x){ if(!x.bonus) t+=x.narx*x.soni; }); return t; }
+function sAkInit(){ SAK=[]; if(!INFO.aks||!SEL){ $('sAk').style.display='none'; return; } $('sAk').style.display='block'; $('sAkL').innerHTML=''; $('sAkQ').value=''; sAkDraw();
+  API('amos',{s:TOK,q:SEL.model+' '+SEL.xotira},function(L){ SEL._mos=L||[]; sAkDraw(); },function(){}); }
+function sAkDraw(){ var M=(SEL&&SEL._mos)||[];
+  $('sAkB').innerHTML=M.slice(0,10).map(function(a){ var on=SAK.some(function(x){return x.id===a.id&&x.bonus}); return '<button style="'+(on?'background:#f59e0b':'')+'" data-id="'+esc(a.id)+'" data-n="'+esc(a.nom)+'" onclick="sAkBon(this)">'+(on?'✅ ':'')+esc(a.nom)+'</button>'; }).join('')||'<small style="opacity:.7">mos aksessuar yo‘q</small>';
+  $('sAkS').innerHTML=SAK.filter(function(x){return !x.bonus}).map(function(x){ return '<div class="kr">🎧 '+esc(x.nom)+' ×'+x.soni+'<b style="margin-left:auto">'+f0(x.narx*x.soni)+'</b><button data-id="'+esc(x.id)+'" onclick="sAkDel(this)">✖</button></div>'; }).join(''); sCalc(); }
+function sAkBon(b){ var id=b.getAttribute('data-id'), i=-1; SAK.forEach(function(x,j){ if(x.id===id&&x.bonus) i=j; }); if(i>=0) SAK.splice(i,1); else SAK.push({id:id,nom:b.getAttribute('data-n'),soni:1,narx:0,bonus:true}); sAkDraw(); }
+function sAkDel(b){ var id=b.getAttribute('data-id'); SAK=SAK.filter(function(x){ return x.bonus||x.id!==id; }); sAkDraw(); }
+function sAkQid(){ var q=$('sAkQ').value.trim(); API('aq',{s:TOK,q:q},function(L){ SAK._L=L||[]; $('sAkL').innerHTML=(L||[]).slice(0,8).map(function(a,i){ return '<div class="it" data-i="'+i+'" onclick="sAkAdd(this)">🎧 '+esc(a.nom)+'<small>'+f0(a.narx)+' so‘m · qoldi '+a.soni+'</small></div>'; }).join('')||'<div class="it">Topilmadi</div>'; },function(e){ $('sAkL').innerHTML='<div class="it bad">'+esc(errT(e))+'</div>'; }); }
+function sAkAdd(el){ var a=SAK._L[+el.getAttribute('data-i')]; if(!a||a.soni<=0) return; var ex=null; SAK.forEach(function(x){ if(x.id===a.id&&!x.bonus) ex=x; }); if(ex) ex.soni++; else SAK.push({id:a.id,nom:a.nom,soni:1,narx:a.narx,bonus:false}); $('sAkL').innerHTML=''; $('sAkQ').value=''; sAkDraw(); }
+function sPaid(){ var k=INFO.kurs||0; return nm($('sU').value)+(k?(nm($('sZ').value)+nm($('sK').value)-sAkSom())/k:0); }
+function sCalc(){ var N=nm($('sN').value), k=INFO.kurs||0, z=nm($('sZ').value)+nm($('sK').value), q=r2(N-sPaid()), t;
+  if(z>0&&!k) t='⚠️ Bugungi kurs kiritilmagan — kompyuterdagi oynada kursni kiriting yoki $ da oling';
+  else if(!(N>0)) t='Narxni yozing';
+  else if(q>0.5) t='🤝 Qarzga qoladi: <b style="color:#fca5a5">'+f0(q)+' $</b> — mijoz ismi, telefoni va muddat majburiy';
+  else if(q<-0.5) t='⚠️ Ortiqcha to‘lov: '+f0(-q)+' $';
+  else t='✅ To‘liq to‘landi'+(z>0&&k?' (kurs '+f0(k)+')':'');
+  $('sQ').innerHTML=t; $('sMd').style.display=q>0.5?'block':'none'; $('sB').textContent=(INFO.pul==='tekshir'?'📤 KASSAGA YUBORISH · ':'✅ SOTISH · ')+(N>0?f0(N)+' $':''); }
+function sTez(t){ var N=nm($('sN').value), k=INFO.kurs||0, A=sAkSom(); $('sU').value='';$('sZ').value='';$('sK').value='';
+  if(A>0&&t==='usd'){ $('sU').value=N||''; $('sZ').value=A; sCalc(); return; }
+  if(A>0&&(t==='uzs'||t==='karta')&&k){ $(t==='uzs'?'sZ':'sK').value=Math.round(N*k/1000)*1000+A; sCalc(); return; }
+  if(t==='usd') $('sU').value=N||''; else if((t==='uzs'||t==='karta')&&N&&k) $(t==='uzs'?'sZ':'sK').value=Math.round(N*k/1000)*1000; else if(t!=='qarz'&&!k) alert('Bugungi kurs kiritilmagan');
+  sCalc(); }
+function sD_(){ return { telId:SEL.id, narx:nm($('sN').value), mijoz:$('sM').value.trim(), tel:$('sT').value.trim(), usd:nm($('sU').value), uzs:nm($('sZ').value), karta:nm($('sK').value), muddat:$('sD').value, ruxsat:RXID, aks:SAK.map(function(x){ return {id:x.id,soni:x.soni,narx:x.narx,bonus:x.bonus}; }) }; }
+function sSot(){ if(!SEL) return; var d=sD_(); if(!(d.narx>0)){ $('sQ').innerHTML='⚠️ Narxni yozing'; return; }
+  $('sB').disabled=true; $('sB').textContent='⏳ Saqlanmoqda…';
+  API('sotuv',{s:TOK,d:d},function(r){ if(r&&r.kutish){ sKut(r); return; } if(r&&r.ruxsat){ $('sB').disabled=false; sCalc(); sRxBox(d,r.ruxsat); return; } sDone(r); },
+    function(e){ $('sB').disabled=false; sCalc(); $('sQ').innerHTML='❌ '+esc(errT(e)); beep(false); }); }
+function sRxBox(d,x){ $('sRx').innerHTML='<div class="it wait">👑 Egasining ruxsati kerak<small style="white-space:pre-line">'+esc(x.matn||'')+'</small></div><button class="gbtn pu" id="rxB" onclick="sSora()">👑 Egasidan ruxsat so‘rash</button>'; beep(false); }
+function sSora(){ var d=sD_(); $('rxB').disabled=true; $('rxB').textContent='⏳ So‘ralmoqda…';
+  API('sora',{s:TOK,d:d},function(r){ if(r&&r.kerakmas){ $('sRx').innerHTML=''; sSot(); return; } RXID=r.id; $('sRx').innerHTML='<div class="it wait">⏳ Egasi javobini kutyapmiz…<small>Egasi pultda yoki kompyuterdagi oynada ✅ bossa — sotuv o‘zi saqlanadi</small></div>'; sPoll(0); },
+    function(e){ $('sRx').innerHTML='<div class="it bad">❌ '+esc(errT(e))+'</div>'; }); }
+function sPoll(n){ clearTimeout(RXT); if(!RXID) return; if(n>100){ $('sRx').innerHTML='<div class="it bad">⌛ Javob kelmadi — qayta so‘rang</div>'; RXID=''; return; }
+  RXT=setTimeout(function(){ API('rx',{s:TOK,id:RXID},function(r){ if(r.holat==='ok'){ $('sRx').innerHTML='<div class="it ok">✅ Egasi ruxsat berdi'+(r.kim?' ('+esc(r.kim)+')':'')+'</div>'; beep(true); sSot(); }
+    else if(r.holat==='rad'){ $('sRx').innerHTML='<div class="it bad">❌ Egasi rad etdi</div>'; RXID=''; beep(false); } else sPoll(n+1); },function(){ sPoll(n+1); }); },3000); }
+function sDone(r){ beep(true); LIDS=r.ids; SOLDC=SQ; SOLDT=Date.now(); var m=SEL; SEL=null; RXID=''; $('sF').style.display='none'; $('sq').value='';
+  $('sR').innerHTML='<div class="it ok">✅ Sotildi!<small>'+esc(r.msg)+'</small></div><button class="gbtn pu" id="chB" onclick="sChek()">🧾 Mijozga chek havolasi</button><div id="chL"></div>';
+  show('ok','✅ Sotildi',esc(m.model)+' · keyingi telefonni skanerlang'); n++; $('cnt').textContent=n+' ta'; }
+function sChek(){ $('chB').disabled=true; $('chB').textContent='⏳ Chek tayyorlanmoqda (5 soniya)…';
+  API('chek',{s:TOK,ids:LIDS},function(r){ $('chB').style.display='none'; var l=r.link;
+    $('chL').innerHTML='<a class="gbtn" style="background:#0088cc" target="_blank" href="https://t.me/share/url?url='+encodeURIComponent(l)+'">✈️ Telegram orqali yuborish</a><a class="gbtn gr" target="_blank" href="'+esc(l)+'">📄 Chekni ochish</a>'; },
+    function(e){ $('chB').disabled=false; $('chB').textContent='🧾 Qayta urinish'; $('chL').innerHTML='<div class="it bad">❌ '+esc(errT(e))+'</div>'; }); }
+var PQS={};
+function sKut(r){ beep(true); var m=SEL; SOLDC=SQ; SOLDT=Date.now(); SEL=null; RXID=''; $('sF').style.display='none'; $('sq').value='';
+  $('sR').innerHTML='<div class="it wait">📤 Kassaga yuborildi · '+esc(r.id)+'<small style="white-space:pre-line">'+esc(r.matn)+'</small><small>Kassir pulni olib «✅ Pulni oldim» bossa — sotuv yoziladi. Keyingi telefonni sotaverishingiz mumkin.</small></div>';
+  show('ok','📤 Kassaga yuborildi',esc(m.model)+' · keyingi telefonni skanerlang'); n++; $('cnt').textContent=n+' ta';
+  PQS[r.id]={m:m.model+' …'+m.imei4,h:'🕓 kutilmoqda',sid:''}; pqDraw(); pqPoll(r.id,0); }
+function pqDraw(){ var k=Object.keys(PQS).reverse(); $('sPQ').innerHTML=k.length?'<div style="font-weight:900;margin-top:16px">🕓 Kassaga yuborilganlar</div>'+k.map(function(id){ var x=PQS[id], c=x.h.indexOf('✅')===0?'ok':x.h.indexOf('🕓')===0?'wait':'bad';
+  return '<div class="it '+c+'">'+esc(x.m)+'<small>'+esc(id)+' · '+esc(x.h)+(x.sid?' · '+esc(x.sid):'')+'</small>'+(x.sid?'<button class="gbtn pu" style="padding:10px;font-size:15px;margin-top:8px" data-id="'+esc(id)+'" onclick="pqChek(this)">🧾 Chek havolasi</button><div id="pc_'+esc(id)+'"></div>':'')+'</div>'; }).join(''):''; }
+function pqPoll(id,k){ if(k>720) return; setTimeout(function(){ API('pq',{s:TOK,id:id},function(x){ var h=String((x&&x.holat)||''), y=PQS[id]; if(!y) return;
+  if(h.indexOf('🕓')===0){ pqPoll(id,k+1); return; } y.h=h; y.sid=x.sid||''; pqDraw(); beep(h.indexOf('✅')===0); },function(){ pqPoll(id,k+1); }); }, k<60?5000:15000); }
+function pqChek(b){ var id=b.getAttribute('data-id'), y=PQS[id]; b.disabled=true; b.textContent='⏳ Chek tayyorlanmoqda…';
+  API('chek',{s:TOK,ids:y.sid.split(',')},function(r){ b.style.display='none'; $('pc_'+id).innerHTML='<a class="gbtn" style="background:#0088cc;padding:10px;font-size:15px" target="_blank" href="https://t.me/share/url?url='+encodeURIComponent(r.link)+'">✈️ Telegram orqali yuborish</a><a class="gbtn gr" target="_blank" href="'+esc(r.link)+'">📄 Chekni ochish</a>'; },
+    function(e){ b.disabled=false; b.textContent='🧾 Qayta urinish'; }); }
+function sBek(){ SEL=null; RXID=''; clearTimeout(RXT); $('sF').style.display='none'; $('sRx').innerHTML=''; }
+/* 📦 kirim */
+var KI=null, KR=[], KP='qarz';
+function kInfo(){ API('kinfo',{s:TOK},function(r){ KI=r||{past:[],mod:[]};
+  $('kPsL').innerHTML=KI.past.map(function(p){ return '<option value="'+esc(p.nom)+'">'+(p.qoldiq?'qarz '+f0(p.qoldiq)+' $':'')+'</option>'; }).join('');
+  $('kMdL').innerHTML=KI.mod.map(function(m){ return '<option value="'+esc([m.model,m.xotira,m.rang].filter(Boolean).join(' | '))+'">'+f0(m.narx)+' $</option>'; }).join('');
+  if(KI.pul==='tekshir'){ [].forEach.call(document.querySelectorAll('#kCh button'),function(b){ if(b.getAttribute('data-p')!=='qarz') b.style.display='none'; }); $('kNt').style.display='block'; $('kNt').innerHTML='🕓 Pastavshikka to‘lovni kassir oynada qiladi — kirim qarzga yoziladi'; } },
+  function(e){ show('bad','❌ '+esc(errT(e)),''); }); }
+$('kPs').addEventListener('change',function(){ if(!KI) return; var v=$('kPs').value.trim().toLowerCase(); var p=KI.past.filter(function(x){return x.nom.toLowerCase()===v})[0]; if(p&&p.tel&&!$('kPt').value) $('kPt').value=p.tel; });
+function kMdF(){ var v=$('kMd').value; if(v.indexOf(' | ')<0||!KI) return; var a=v.split(' | '); var m=KI.mod.filter(function(x){ return [x.model,x.xotira,x.rang].filter(Boolean).join(' | ')===v; })[0];
+  $('kMd').value=a[0]; if(m){ $('kXt').value=m.xotira; $('kRg').value=m.rang; $('kTn').value=m.narx||''; $('kSn').value=m.sotish||''; } }
+$('kMd').addEventListener('input',kMdF); $('kMd').addEventListener('change',kMdF);
+function kTpl(){ return { model:$('kMd').value.trim(), xotira:$('kXt').value.trim(), rang:$('kRg').value.trim(), narx:nm($('kTn').value), sotish:nm($('kSn').value) }; }
+function kAdd(c){ c=String(c||'').trim(); if(!c) return; var t=kTpl();
+  if(!t.model||!(t.narx>0)){ show('bad','⚠️ Avval model va tannarxni yozing',esc(c)+' qo‘shilmadi'); beep(false); return; }
+  for(var i=0;i<KR.length;i++) if(KR[i].imei===c){ show('bad','⚠️ Bu IMEI ro‘yxatda bor',esc(c)); beep(false); return; }
+  t.imei=c; KR.push(t); beep(true); show('ok','➕ '+KR.length+'-telefon qo‘shildi',esc(t.model+' '+t.xotira)+' · '+esc(c)); kDraw(); }
+function kQol(){ var v=$('kIm').value.trim(); if(v){ kAdd(v); $('kIm').value=''; } }
+function kDel(b){ KR.splice(+b.getAttribute('data-i'),1); kDraw(); }
+function kDraw(){ $('kRs').innerHTML=''; var tot=0; KR.forEach(function(x){tot+=x.narx});
+  $('kLs').innerHTML=KR.length?'<div style="font-weight:900;margin-top:14px">📦 Ro‘yxat: '+KR.length+' ta</div>'+KR.map(function(x,i){ return '<div class="kr">'+(i+1)+'. '+esc(x.model+' '+x.xotira)+' <small>'+esc(x.rang)+' · …'+esc(String(x.imei).slice(-6))+'</small><b>'+f0(x.narx)+' $</b><button data-i="'+i+'" onclick="kDel(this)">✖</button></div>'; }).reverse().join(''):'';
+  $('kPy').style.display=KR.length?'block':'none'; $('kTot').innerHTML='Jami: <b>'+KR.length+' ta · '+f0(tot)+' $</b>'; $('kB').textContent='📦 KIRIM QILISH · '+KR.length+' ta · '+f0(tot)+' $'; KT=tot; }
+var KT=0;
+[].forEach.call(document.querySelectorAll('#kCh button'),function(b){ b.onclick=function(){ KP=b.getAttribute('data-p'); [].forEach.call(document.querySelectorAll('#kCh button'),function(x){ x.className=x===b?'on':''; });
+  $('kPb').style.display=KP==='qarz'?'none':'block'; $('kMb').style.display=KP==='naqd'?'none':'block'; if(KP==='naqd'&&!nm($('kPu').value)&&!nm($('kPz').value)&&!nm($('kPk').value)) $('kPu').value=KT||''; }; });
+function kSave(){ if(!KR.length) return; var ps=$('kPs').value.trim(); if(!ps){ $('kRs').innerHTML='<div class="it bad">⚠️ Pastavshik nomini yozing</div>'; $('kPs').focus(); return; }
+  var d={ past:ps, tel:$('kPt').value.trim(), rows:KR, payType:KP, pay:{usd:nm($('kPu').value),uzs:nm($('kPz').value),karta:nm($('kPk').value)}, muddat:KP==='naqd'?'':$('kMu').value };
+  if(!confirm(KR.length+' ta telefon, jami '+f0(KT)+' $ — '+ps+' dan kirim qilinsinmi?')) return;
+  $('kB').disabled=true; $('kB').textContent='⏳ Saqlanmoqda…';
+  API('kirim',{s:TOK,d:d},function(r){ beep(true); KR=[]; kDraw(); $('kB').disabled=false; ['kPu','kPz','kPk'].forEach(function(k){$(k).value=''});
+    $('kRs').innerHTML='<div class="it ok">✅ Kirim qilindi<small>'+esc(r.msg)+'</small></div>'; show('ok','✅ Kirim qilindi',esc(r.id)); KI=null; kInfo(); n++; $('cnt').textContent=n+' ta'; },
+    function(e){ $('kB').disabled=false; kDraw(); $('kRs').innerHTML='<div class="it bad">❌ '+esc(errT(e))+'</div>'; beep(false); }); }
+$('kIm').addEventListener('keydown',function(e){if(e.key==='Enter')kQol()});
+/* 🤝 qarz to'lovi */
+function qQid(){ $('qR').innerHTML=''; $('qL').innerHTML='<div class="it">⏳ Yuklanmoqda…</div>';
+  API('qarz',{s:TOK,q:$('qq').value.trim()},function(L){ QL=L||[]; $('qF').style.display='none';
+    $('qL').innerHTML=QL.length?QL.map(function(g,i){ return '<div class="it" onclick="qPick('+i+')">👤 '+esc(g.mijoz||'—')+' <span style="float:right;color:#fca5a5">'+f0(g.qoldiq)+' $</span><small>'+esc(g.tel)+' · '+g.soni+' ta telefon'+(g.kun!==''?(g.kun<0?' · 🔴 muddati '+(-g.kun)+' kun o‘tdi':' · '+g.kun+' kun qoldi'):'')+'</small></div>'; }).join(''):'<div class="it">Qarzdor topilmadi</div>'; },
+    function(e){ $('qL').innerHTML='<div class="it bad">❌ '+esc(errT(e))+'</div>'; }); }
+function qPick(i){ QSEL=QL[i]; $('qL').innerHTML=''; $('qSel').innerHTML='👤 '+esc(QSEL.mijoz)+'<small>'+esc(QSEL.tel)+' · umumiy qarz <b>'+f0(QSEL.qoldiq)+' $</b></small>'; ['qU','qZ','qK'].forEach(function(k){$(k).value=''}); $('qF').style.display='block'; $('qB').disabled=false; }
+function qTez(){ if(QSEL) $('qU').value=QSEL.qoldiq; }
+function qTol(){ if(!QSEL) return; var d={key:QSEL.key,usd:nm($('qU').value),uzs:nm($('qZ').value),karta:nm($('qK').value)}; if(!(d.usd+d.uzs+d.karta>0)) return;
+  $('qB').disabled=true; $('qB').textContent='⏳ Saqlanmoqda…';
+  API('qtol',{s:TOK,d:d},function(r){ beep(true); $('qF').style.display='none'; QSEL=null; QL=[]; $('qR').innerHTML='<div class="it ok">✅ Qabul qilindi<small>'+esc(r.msg)+'</small></div>'; $('qB').textContent='✅ TO‘LOVNI QABUL QILISH'; },
+    function(e){ $('qB').disabled=false; $('qB').textContent='✅ TO‘LOVNI QABUL QILISH'; $('qR').innerHTML='<div class="it bad">❌ '+esc(errT(e))+'</div>'; beep(false); }); }
+function qBek(){ QSEL=null; $('qF').style.display='none'; }
+$('qq').addEventListener('keydown',function(e){if(e.key==='Enter')qQid()}); $('sq').addEventListener('keydown',function(e){if(e.key==='Enter')sQid()});
 function setMode(m){MODE=m;try{localStorage.setItem('sk_mode',m)}catch(e){};[].forEach.call(document.querySelectorAll('#md button'),function(b){b.className=b.getAttribute('data-m')===m?'on':''});}
 [].forEach.call(document.querySelectorAll('#md button'),function(b){b.onclick=function(){setMode(b.getAttribute('data-m'))}});setMode(MODE);
 function luhn(s){var t=0;for(var i=0;i<s.length;i++){var d=+s[s.length-1-i];if(i%2){d*=2;if(d>9)d-=9}t+=d}return t%10===0}
@@ -55,6 +259,9 @@ function show(cls,b,t){var r=$('res');r.className='res '+cls;r.innerHTML='<b>'+b
 function hisAdd(c,t,ok){var d=document.createElement('div');d.innerHTML='<span>…'+c.slice(-6)+' '+t+'</span><span>'+(ok?'✅':'⚠️')+'</span>';$('his').insertBefore(d,$('his').firstChild);}
 function send(c,force){
   c=String(c||'').replace(/\s/g,''); if(!c) return;
+  if(TAB==='as'){ var na=Date.now(); if(!force&&recent[c]&&na-recent[c]<2500) return; recent[c]=na; beep(true); aKod(c); return; }
+  if(TAB==='kir'){ var nk=Date.now(); if(!force&&recent[c]&&nk-recent[c]<4000) return; recent[c]=nk; kAdd(c); return; }
+  if(TAB==='sot'){ var nw=Date.now(); if(!force&&recent[c]&&nw-recent[c]<5000) return; recent[c]=nw; if(c===SOLDC&&nw-SOLDT<90000) return; if(SEL&&$('sF').style.display!=='none') return; beep(true); show('wait','⏳ '+c,'omborda qidirilmoqda…'); sFind(c); return; }
   var now=Date.now(); if(!force && recent[c]&&now-recent[c]<(c===LAST?30000:4000)) return; recent[c]=now;
   var k=kind(c);
   if(!force && k!=='imei'){ if(k==='ean'){show('wait','Bu IMEI emas — mahsulot kodi',c+' · qutidagi IMEI yozilgan shtrix-kodga tuting');beep(false);return;}
