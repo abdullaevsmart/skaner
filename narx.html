@@ -1,0 +1,55 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Narxlar</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f5f3ff;color:#1e1b4b;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.top{background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;padding:18px 16px 16px;position:sticky;top:0;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.top .b{font-size:24px;font-weight:900}.top .s{font-size:13.5px;font-weight:700;opacity:.92;margin-top:3px}
+.sr{margin:12px 12px 0}.sr input{width:100%;border:0;border-radius:14px;padding:14px 16px;font-size:17px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.07);font-family:inherit}
+.ch{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 2px;scrollbar-width:none}.ch button{flex:none;border:0;border-radius:20px;padding:9px 14px;font-size:14px;font-weight:800;background:#ede9fe;color:#5b21b6;font-family:inherit}
+.ch button.on{background:#7c3aed;color:#fff}
+.c{display:flex;gap:12px;background:#fff;border-radius:18px;margin:10px 12px;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.ic{width:72px;height:86px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-size:34px}
+.m{font-size:18px;font-weight:900;line-height:1.2}.x{font-size:13.5px;font-weight:700;color:#64748b;margin-top:3px}
+.p{font-size:24px;font-weight:900;color:#6d28d9;margin-top:6px}.so{font-size:13.5px;font-weight:800;color:#475569}
+.ns{font-size:13px;font-weight:800;color:#b45309;margin-top:3px}.nw{display:inline-block;background:#dcfce7;color:#166534;border-radius:8px;padding:2px 7px;font-size:11.5px;font-weight:900;margin-left:6px;vertical-align:middle}
+.ask{display:inline-block;margin-top:8px;background:#e0f2fe;color:#075985;border-radius:10px;padding:7px 11px;font-size:13.5px;font-weight:800;text-decoration:none}
+.e{text-align:center;padding:40px 20px;font-size:17px;font-weight:800;color:#64748b}
+.ft{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 12px 14px;background:linear-gradient(180deg,rgba(245,243,255,0),#f5f3ff 35%)}
+.ft a{flex:1;text-align:center;border-radius:14px;padding:14px 8px;font-size:16px;font-weight:900;color:#fff;text-decoration:none}
+.iz{margin:10px 12px;background:#fef9c3;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;color:#713f12}
+</style></head><body>
+<div class="top"><div class="b" id="br">🏪 Narxlar</div><div class="s" id="st">⏳ yuklanmoqda…</div></div>
+<div class="sr"><input id="q" placeholder="🔍 Model qidirish… (masalan: 15 pro)" autocomplete="off"></div>
+<div class="ch" id="ch"></div><div id="iz"></div>
+<div id="L"><div class="e">⏳ Yuklanmoqda…</div></div>
+<div class="ft" id="ft"></div>
+<script>
+var D=null, ERR="", BR='Hammasi', SRT='yangi';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function f0(n){var s=String(Math.round(n)),o='';while(s.length>3){o=' '+s.slice(-3)+o;s=s.slice(0,-3);}return s+o;}
+function brand(m){m=String(m).toLowerCase();var L=[['iphone','iPhone'],['samsung','Samsung'],['galaxy','Samsung'],['redmi','Xiaomi'],['xiaomi','Xiaomi'],['poco','Xiaomi'],['tecno','Tecno'],['infinix','Infinix'],['honor','Honor'],['huawei','Huawei'],['vivo','Vivo'],['oppo','Oppo'],['realme','Realme'],['pixel','Google'],['nokia','Nokia']];for(var i=0;i<L.length;i++)if(m.indexOf(L[i][0])>=0)return L[i][1];return 'Boshqa';}
+var COL={iPhone:'#cbd5e1,#64748b',Samsung:'#1e293b,#475569',Xiaomi:'#fdba74,#ea580c',Tecno:'#93c5fd,#2563eb',Infinix:'#86efac,#16a34a',Boshqa:'#c4b5fd,#7c3aed'};
+function fail(t){$('st').textContent='';$('L').innerHTML='<div class="e">'+esc(t)+'</div>';}
+function draw(){
+  var q=$('q').value.trim().toLowerCase().split(' ').filter(Boolean);
+  var L=D.items.filter(function(x){var t=(x.model+' '+x.xotira+' '+x.ranglar.join(' ')).toLowerCase();return (BR==='Hammasi'||brand(x.model)===BR)&&q.every(function(w){return t.indexOf(w)>=0});});
+  if(SRT==='arzon')L.sort(function(a,b){return a.narx-b.narx});else if(SRT==='qimmat')L.sort(function(a,b){return b.narx-a.narx});
+  $('L').innerHTML=L.length?L.map(function(x){var b=brand(x.model),nas=[];if(x.n3)nas.push('3 oy × '+f0(x.n3)+' $');if(x.n6)nas.push('6 oy × '+f0(x.n6)+' $');
+    var ask=D.tg?'<a class="ask" target="_blank" href="https://t.me/'+esc(D.tg)+'?text='+encodeURIComponent('Assalomu alaykum! '+x.model+' '+x.xotira+' ('+f0(x.narx)+' $) bormi?')+'">✈️ So‘rash</a>':'';
+    return '<div class="c"><div class="ic" style="background:linear-gradient(135deg,'+(COL[b]||COL.Boshqa)+')">📱</div><div style="flex:1;min-width:0"><div class="m">'+esc(x.model)+(x.yangi?'<span class="nw">YANGI</span>':'')+'</div>'+
+      '<div class="x">'+esc([x.xotira,x.ranglar.join(', ')].filter(Boolean).join(' · '))+(x.soni>1?' · '+x.soni+' ta bor':'')+'</div>'+
+      '<div class="p">'+f0(x.narx)+' $'+(x.som?' <span class="so">≈ '+f0(x.som)+' so‘m</span>':'')+'</div>'+(nas.length?'<div class="ns">💳 Nasiya: '+nas.join(' · ')+'</div>':'')+ask+'</div></div>';}).join(''):'<div class="e">🔍 Topilmadi</div>';
+}
+function chips(){var c={},a=['Hammasi'];D.items.forEach(function(x){var b=brand(x.model);if(!c[b]){c[b]=1;a.push(b);}});
+  $('ch').innerHTML=a.map(function(b){return '<button data-b="'+esc(b)+'" class="'+(b===BR?'on':'')+'">'+esc(b)+'</button>'}).join('')+
+    '<button data-s="yangi" class="'+(SRT==='yangi'?'on':'')+'">🆕 Yangi</button><button data-s="arzon" class="'+(SRT==='arzon'?'on':'')+'">💰 Arzon→qimmat</button><button data-s="qimmat" class="'+(SRT==='qimmat'?'on':'')+'">Qimmat→arzon</button>';
+  [].forEach.call($('ch').querySelectorAll('button'),function(b){b.onclick=function(){if(b.getAttribute('data-b'))BR=b.getAttribute('data-b');else SRT=b.getAttribute('data-s');chips();draw();}});}
+function show(d){D=d;document.title=d.brand+' — narxlar';$('br').textContent='🏪 '+d.brand+' — narxlar';$('st').textContent='Omborda '+d.jami+' ta · '+d.vaqt+' holatiga';
+  if(d.izoh)$('iz').innerHTML='<div class="iz">'+esc(d.izoh)+'</div>';
+  var f='';if(d.tel)f+='<a style="background:#16a34a" href="tel:'+esc(String(d.tel).split(' ').join(''))+'">📞 Qo‘ng‘iroq</a>';if(d.tg)f+='<a style="background:#0088cc" target="_blank" href="https://t.me/'+esc(d.tg)+'">✈️ Telegram</a>';$('ft').innerHTML=f;
+  if(!d.items.length){$('L').innerHTML='<div class="e">Hozircha narxi qo‘yilgan telefon yo‘q</div>';return;}chips();draw();}
+$('q').addEventListener('input',function(){if(D)draw()});
+if(D)show(D);else if(ERR)fail(ERR);else{var U='';try{U=new URLSearchParams(location.search).get('u')||'';}catch(e){}
+  if(!U)fail('Havola to‘liq emas — do‘kondan to‘liq havolani so‘rang');
+  else fetch(U+'?api=narx',{redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(j.err!==undefined)fail(j.err);else show(j.v);}).catch(function(){fail('Internet yo‘q yoki server javob bermadi — keyinroq qayta oching');});}
+</script></body></html>
